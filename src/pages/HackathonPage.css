@@ -1,0 +1,503 @@
+.hackathon {
+  position: relative;
+  min-height: 100vh;
+  padding-block: clamp(96px, 12vw, 160px) clamp(72px, 10vw, 128px);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(229, 9, 32, 0.14) 0%, transparent 55%),
+    var(--bg-primary);
+}
+
+.hackathon__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 48px);
+}
+
+.hackathon__back {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.hackathon__back:hover {
+  color: var(--accent-crimson);
+}
+
+.hackathon__hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: clamp(28px, 4vw, 44px);
+}
+
+.hackathon__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-crimson);
+}
+
+.hackathon__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 8.2vw, 6rem);
+  overflow-wrap: break-word;
+  color: var(--text-primary);
+}
+
+.hackathon__tagline {
+  margin: 0;
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: var(--text-secondary);
+}
+
+.hackathon__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.hackathon__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-crimson-border);
+  background: var(--accent-crimson-dim);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.hackathon__btn:hover {
+  background: rgba(229, 9, 32, 0.28);
+  transform: translateY(-2px);
+}
+
+.hackathon__btn--ghost {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.hackathon__btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.hackathon__ps {
+  margin: 0;
+  max-width: 60ch;
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.hackathon__motto {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-crimson);
+}
+
+.hackathon__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1px;
+  margin: 12px 0 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--border-hairline);
+}
+
+.hackathon__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  background: var(--bg-surface);
+}
+
+.hackathon__meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hackathon__meta-value {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hackathon__section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.hackathon__section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.hackathon__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.hackathon__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--border-hairline);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(229, 9, 32, 0.12) 0%, transparent 60%),
+    var(--bg-surface);
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.hackathon__card:hover {
+  border-color: var(--accent-crimson-border);
+  transform: translateY(-3px);
+}
+
+.hackathon__card-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.hackathon__card-body {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.hackathon__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: clamp(14px, 2vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.hackathon__step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.hackathon__step-index {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-crimson);
+}
+
+.hackathon__step-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.hackathon__refs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hackathon__ref {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.hackathon__ref::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-crimson);
+}
+
+.hackathon__lede {
+  margin: -8px 0 0;
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.hackathon__demos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: clamp(20px, 2.5vw, 32px);
+}
+
+.hackathon__demo {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-radius: 18px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.hackathon__demo:hover {
+  border-color: var(--accent-crimson-border);
+}
+
+.hackathon__demo-shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-bottom: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.hackathon__demo-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.hackathon__demo-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+}
+
+.hackathon__specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px 16px;
+  margin: 4px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hackathon__spec {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hackathon__spec dt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hackathon__spec dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* The Team */
+.hackathon__team {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 24px;
+  border: 1px solid var(--border-hairline);
+  background:
+    radial-gradient(circle at 18% 0%, rgba(229, 9, 32, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at 88% 100%, rgba(229, 9, 32, 0.12) 0%, transparent 55%),
+    var(--bg-surface-elevated);
+  overflow: hidden;
+}
+
+.hackathon__team::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at 50% 50%, rgba(229, 9, 32, 0.14) 0%, transparent 62%);
+  animation: teamGlow 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes teamGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.hackathon__team-photo {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  width: min(100%, 940px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 40px 90px -50px rgba(229, 9, 32, 0.55);
+}
+
+.hackathon__team-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1.02);
+  filter: contrast(1.06) saturate(1.1);
+  transition: transform 0.9s var(--ease-editorial), filter 0.9s var(--ease-editorial);
+}
+
+.hackathon__team-photo:hover img {
+  transform: scale(1.06);
+  filter: contrast(1.1) saturate(1.16);
+}
+
+.hackathon__team-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 22px 16px;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.82) 62%, rgba(5, 5, 5, 0.95) 100%);
+}
+
+.hackathon__team-cap-title {
+  font-family: var(--font-heading);
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.hackathon__team-cap-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .hackathon__inner {
+    gap: 24px;
+  }
+
+  .hackathon__title {
+    font-size: clamp(1.7rem, 8.5vw, 2.5rem);
+  }
+
+  .hackathon__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .hackathon__meta-item {
+    padding: 14px 16px;
+  }
+
+  .hackathon__card,
+  .hackathon__demo-body {
+    padding: 18px 16px;
+  }
+
+  .hackathon__step {
+    padding: 14px 16px;
+  }
+
+  .hackathon__actions {
+    gap: 10px;
+  }
+
+  .hackathon__btn {
+    padding: 11px 16px;
+  }
+
+  /* Photo stays clean on phones — caption moves BELOW the image instead of over it */
+  .hackathon__team-photo img {
+    transform: none;
+  }
+
+  .hackathon__team-cap {
+    position: static;
+    padding: 16px 18px 18px;
+    background: none;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .hackathon__team-cap-title {
+    font-size: 1rem;
+  }
+
+  .hackathon__team-cap-sub {
+    font-size: 0.68rem;
+  }
+}

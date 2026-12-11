@@ -1,0 +1,51 @@
+:root {
+  /* Core Surfaces */
+  --bg-primary: #050505;
+  --bg-surface: #0a0a0a;
+  --bg-surface-elevated: #0f0f0f;
+
+  /* Brand & Accent */
+  --accent-crimson: #e50920;
+  --accent-crimson-dim: rgba(229, 9, 32, 0.16);
+  --accent-crimson-border: rgba(229, 9, 32, 0.55);
+
+  /* Typography Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-muted: #686868;
+
+  /* Borders & Hairlines */
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --border-tag: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  /* Font Families */
+  --font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Layout & Grid */
+  --grid-columns: 12;
+  --grid-gutter: clamp(16px, 2vw, 32px);
+  --container-max: 1440px;
+  --container-pad: clamp(20px, 4vw, 64px);
+  --section-pad-y: clamp(88px, 11vw, 156px);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
+  --transition-fast: 220ms var(--ease-editorial);
+  --transition-med: 420ms var(--ease-editorial);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --grid-columns: 8;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --grid-columns: 4;
+  }
+}

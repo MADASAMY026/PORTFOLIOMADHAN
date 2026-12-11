@@ -1,0 +1,409 @@
+.about-section {
+  --about-bg: #080808;
+  --about-card: #0e0e10;
+  --about-accent: #e31837;
+  --about-border: rgba(255, 255, 255, 0.1);
+
+  padding-block: clamp(44px, 4.6vw, 68px);
+  background:
+    radial-gradient(
+      ellipse 60% 48% at 22% 52%,
+      rgba(227, 24, 55, 0.08) 0%,
+      transparent 65%
+    ),
+    var(--about-bg);
+}
+
+.about-section .section-header-row {
+  margin-bottom: clamp(12px, 1.6vw, 18px);
+}
+
+.about-header-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+}
+
+.about-display-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.35rem, 4.6vw, 4.15rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.about-identity-line {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--about-accent);
+}
+
+/* Balanced 40:60 Two-Column Grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(24px, 3.2vw, 44px);
+  align-items: center;
+}
+
+.about-portrait-col,
+.about-editorial-col {
+  min-width: 0;
+}
+
+/* Portrait Card */
+.about-portrait-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  border: 1px solid var(--about-border);
+  background-color: var(--about-card);
+  overflow: hidden;
+  transition: border-color 380ms var(--ease-editorial);
+}
+
+.about-portrait-card:hover {
+  border-color: rgba(227, 24, 55, 0.55);
+}
+
+.about-portrait-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  transform: scale(1.05);
+  transition: transform 600ms var(--ease-editorial);
+}
+
+.about-portrait-card:hover .about-portrait-card__img {
+  transform: scale(1.1);
+}
+
+.about-portrait-card__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(8, 8, 8, 0.96) 0%,
+    rgba(8, 8, 8, 0.52) 28%,
+    rgba(8, 8, 8, 0) 60%
+  );
+}
+
+.about-portrait-card__footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  transition: transform 380ms var(--ease-editorial);
+}
+
+.about-portrait-card:hover .about-portrait-card__footer {
+  transform: translateY(-3px);
+}
+
+.about-portrait-card__eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--about-accent);
+}
+
+.about-portrait-card__name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.about-portrait-card__tag {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 8, 8, 0.85);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Right Column (60%) */
+.about-editorial-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-statement-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-serif-quote {
+  margin: 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.25vw, 2.05rem);
+  line-height: 1.24;
+  letter-spacing: -0.005em;
+  color: var(--text-primary);
+}
+
+.about-attribution {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+/* 3 Equal-Height Information Cards */
+.about-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.about-info-card {
+  --stagger-index: 0;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--about-border);
+  background-color: var(--about-card);
+  overflow: hidden;
+  transition:
+    border-color 360ms var(--ease-editorial),
+    transform 360ms var(--ease-editorial),
+    background-color 360ms var(--ease-editorial);
+}
+
+.about-info-card.reveal {
+  transition-delay: calc(var(--stagger-index) * 80ms);
+}
+
+.about-info-card.reveal.is-visible {
+  transition-delay: 0ms;
+}
+
+.about-info-card__accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--about-accent);
+  transition: width 400ms var(--ease-editorial);
+}
+
+.about-info-card:hover {
+  border-color: rgba(227, 24, 55, 0.55);
+  background-color: #141012;
+  transform: translateY(-2px);
+}
+
+.about-info-card:hover .about-info-card__accent {
+  width: 100%;
+}
+
+.about-info-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--about-accent);
+}
+
+.about-info-card__title {
+  margin: 2px 0 0 0;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.about-info-card__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.about-info-card__line {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+.about-info-card__meta {
+  margin: auto 0 0 0;
+  padding-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+/* Compact Horizontal Achievements */
+.about-achievements {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-micro-label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.about-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.about-achievement-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--about-border);
+  border-left: 2px solid var(--about-accent);
+  background-color: var(--about-card);
+  transition: border-color 320ms var(--ease-editorial), transform 320ms var(--ease-editorial);
+}
+
+.about-achievement-card:hover {
+  border-color: rgba(227, 24, 55, 0.55);
+  transform: translateY(-2px);
+}
+
+.about-achievement-card__title {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--about-accent);
+}
+
+.about-achievement-card__detail {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+/* Minimal 3-Pill Interests */
+.about-interests {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-interests__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-interest-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.about-interest-pill:hover {
+  border-color: rgba(227, 24, 55, 0.55);
+  color: var(--text-primary);
+}
+
+/* Tablet */
+@media (max-width: 1080px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 960px) {
+  .about-cards-grid,
+  .about-achievements-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .about-section {
+    padding-block: 38px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .about-portrait-card {
+    max-width: 420px;
+    aspect-ratio: 4 / 4.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-portrait-card__img,
+  .about-portrait-card__footer,
+  .about-info-card,
+  .about-info-card__accent,
+  .about-achievement-card {
+    transition: none;
+  }
+
+  .about-portrait-card:hover .about-portrait-card__img,
+  .about-portrait-card:hover .about-portrait-card__footer,
+  .about-info-card:hover,
+  .about-achievement-card:hover {
+    transform: none;
+  }
+}
