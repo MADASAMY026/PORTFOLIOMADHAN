@@ -150,7 +150,7 @@ export function HeroScrollStage({ onOpenContact }: HeroScrollStageProps) {
     function loadFrame(i: number) {
       if (images[i] || isDisposed) return;
       const img = new Image();
-      img.src = `/frames/frame_${String(i).padStart(4, '0')}.jpg`;
+      img.src = `${import.meta.env.BASE_URL}frames/frame_${String(i).padStart(4, '0')}.jpg`;
       img.onload = () => {
         if (isDisposed) return;
         images[i] = img;
@@ -272,7 +272,7 @@ export function HeroScrollStage({ onOpenContact }: HeroScrollStageProps) {
 
               <a
                 className="hero-resume-box"
-                href="/resume.pdf"
+                href={`${import.meta.env.BASE_URL}resume.pdf`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View or download resume (PDF)"

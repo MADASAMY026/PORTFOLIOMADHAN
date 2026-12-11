@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Madasamy — Portfolio</title>
+    <!--
+      GitHub Pages serves this file for any unknown path. It is part of the
+      standard SPA deep-link trick: encode the requested path into a query
+      string and bounce back to index.html, where the app restores the route.
+      `pathSegmentsToKeep = 1` keeps the "/PORTFOLIOMADHAN/" repo segment.
+    -->
+    <script>
+      (function () {
+        var pathSegmentsToKeep = 1;
+        var l = window.location;
+        l.replace(
+          l.protocol +
+            '//' +
+            l.hostname +
+            (l.port ? ':' + l.port : '') +
+            l.pathname
+              .split('/')
+              .slice(0, 1 + pathSegmentsToKeep)
+              .join('/') +
+            '/?/' +
+            l.pathname
+              .slice(1)
+              .split('/')
+              .slice(pathSegmentsToKeep)
+              .join('/')
+              .replace(/&/g, '~and~') +
+            (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+            l.hash
+        );
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>Redirecting…</noscript>
+  </body>
+</html>

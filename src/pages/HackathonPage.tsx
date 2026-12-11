@@ -106,7 +106,7 @@ const REFERENCES = [
 const PROTOTYPE = [
   {
     title: 'Set-of-Marks Injection · Live Webpage',
-    image: '/hackathon/prototype-set-of-marks.jpeg',
+    image: `${import.meta.env.BASE_URL}hackathon/prototype-set-of-marks.jpeg`,
     caption:
       'Numbered interactive tags are injected over every clickable element of a live Amazon.in page, letting the vision-language model ground and reason about actions instead of relying on fixed selectors. Images and photographs are masked by default (Zero-Trust Rule).',
     specs: [
@@ -120,7 +120,7 @@ const PROTOTYPE = [
   },
   {
     title: 'Privacy Masking · Login Page',
-    image: '/hackathon/prototype-privacy-masking.jpeg',
+    image: `${import.meta.env.BASE_URL}hackathon/prototype-privacy-masking.jpeg`,
     caption:
       'Sensitive inputs and passwords are detected and masked on-device before any data leaves the browser, while Set-of-Marks tags drive the autonomous task engine. Actions only run after user confirmation.',
     specs: [
@@ -265,7 +265,7 @@ export function HackathonPage() {
           <div className="hackathon__team reveal">
             <figure className="hackathon__team-photo">
               <img
-                src="/hackathon/team-photo.jpeg"
+                src={`${import.meta.env.BASE_URL}hackathon/team-photo.jpeg`}
                 alt="The Phantom Nexus team at Velammal Engineering College, Internal SIH 2026"
                 loading="lazy"
               />

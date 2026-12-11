@@ -86,7 +86,7 @@ export const ABOUT_COPY = {
   kicker: '01 — ABOUT ME',
   heading: 'ABOUT ME',
   identityLine: 'MADASAMY S · COMPUTER SCIENCE STUDENT · ASPIRING FULL-STACK DEVELOPER',
-  portraitSrc: '/frames/frame_0090.jpg',
+  portraitSrc: `${import.meta.env.BASE_URL}frames/frame_0090.jpg`,
   portraitEyebrow: 'STARTING',
   portraitName: 'MADASAMY S',
   portraitTag: 'S01 · E01',

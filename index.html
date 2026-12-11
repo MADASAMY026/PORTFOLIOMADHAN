@@ -9,6 +9,28 @@
     />
     <meta name="theme-color" content="#050505" />
     <title>Madasamy — Java Developer &amp; Full-Stack Developer</title>
+    <!--
+      Companion to public/404.html: restores the deep-link path that the SPA
+      redirect encoded into the query string, then hands it to React Router.
+    -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
