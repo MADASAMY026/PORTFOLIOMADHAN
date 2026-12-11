@@ -481,11 +481,15 @@
   .hero-identity {
     align-self: stretch;
     gap: 8px;
+    /* Let the name be sized against this block's own width below, so it can
+       never spill past the page gutters on narrow phones. */
+    container-type: inline-size;
   }
 
+  /* The "STUDENT & BUILDER · 01" status pill is hidden on phones but kept on
+     laptops/desktops. */
   .hero-status-pill {
-    font-size: 0.625rem;
-    padding: 4px 8px;
+    display: none;
   }
 
   .hero-intro-label {
@@ -493,7 +497,9 @@
   }
 
   .hero-title {
-    font-size: clamp(1.9rem, 11vw, 2.9rem);
+    /* 10cqw = 10% of the block width, so the full "MADASAMY" always fits and
+       the final "Y" is no longer clipped off the right edge. */
+    font-size: clamp(1.5rem, 10cqw, 2.75rem);
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
